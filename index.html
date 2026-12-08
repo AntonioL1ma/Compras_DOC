@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Compras - Guia do usuário</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topo">
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">&#9776;</button>
+    <div class="marca">
+        <span class="logo">COMPRAS</span>
+        <span class="titulo">Guia <small>do usuário</small></span>
+    </div>
+    <div class="topo-acoes">
+        <input type="search" class="topo-busca" id="busca"
+               placeholder="Buscar no guia..." aria-label="Buscar no guia"
+               autocomplete="off">
+        <button class="tema-btn" id="temaBtn" title="Alternar tema" aria-label="Alternar tema">&#9681;</button>
+    </div>
+</header>
+
+<div class="layout">
+
+    <!-- ── Menu lateral ─────────────────────────────────────────────── -->
+    <nav class="menu" id="menu">
+        <p class="menu-grupo">Começando</p>
+        <a href="#visao-geral">Visão geral</a>
+        <a href="#por-que">Por que usar</a>
+        <a href="#primeiro-pedido">Seu primeiro pedido</a>
+
+        <p class="menu-grupo">O caminho do pedido</p>
+        <a href="#fluxo">Como funciona o fluxo</a>
+        <a href="#situacoes">As situações do pedido</a>
+        <a href="#faixas">Quem aprova (simulador)</a>
+        <a href="#comprovacao">Comprovação de gastos</a>
+
+        <p class="menu-grupo">Por perfil</p>
+        <a href="#solicitante">Sou solicitante</a>
+        <a href="#aprovador">Sou aprovador</a>
+        <a href="#conferente">Sou conferente</a>
+
+        <p class="menu-grupo">Referência</p>
+        <a href="#fornecedores">Fornecedores</a>
+        <a href="#boas-praticas">Boas práticas</a>
+        <a href="#problemas">Resolvendo problemas</a>
+        <a href="#duvidas">Dúvidas comuns</a>
+    </nav>
+
+    <main class="conteudo" id="conteudo">
+
+        <!-- ── Visão geral ──────────────────────────────────────────── -->
+        <section id="visao-geral">
+            <h1>Módulo de Compras</h1>
+            <p class="lead">
+                Aqui você abre um pedido de compra, acompanha a aprovação e
+                presta contas do que gastou. Tudo fica registrado: quem pediu,
+                quem autorizou e com qual comprovante.
+            </p>
+
+            <div class="cards">
+                <div class="card">
+                    <h3>Um pedido, um caminho</h3>
+                    <p>O pedido sai do rascunho, passa pela aprovação e termina com a comprovação aceita. Você sempre vê em que etapa ele está.</p>
+                </div>
+                <div class="card">
+                    <h3>Quem aprova é o valor</h3>
+                    <p>O total do pedido define a faixa de aprovação, e a faixa define quem decide. Não depende de quem está por perto.</p>
+                </div>
+                <div class="card">
+                    <h3>Fornecedores compartilhados</h3>
+                    <p>O catálogo é da rede inteira. O que uma unidade cadastra, todas enxergam e podem aproveitar.</p>
+                </div>
+            </div>
+
+            <div class="aviso info">
+                <strong>Este guia é para quem usa o sistema.</strong>
+                Não é preciso entender de tecnologia para seguir qualquer parte
+                dele. Se você só abre pedidos, a seção
+                <a href="#solicitante">Sou solicitante</a> já resolve o seu dia a dia.
+            </div>
+        </section>
+
+        <!-- ── Por que usar ─────────────────────────────────────────── -->
+        <section id="por-que">
+            <h2>Por que usar o sistema</h2>
+            <p>
+                A compra sempre existiu. O que não existia era o registro de
+                quem pediu, quem autorizou e com base em qual valor. É isso que
+                muda.
+            </p>
+
+            <div class="comparacao">
+                <div class="card col-antes">
+                    <h3>Pedido no WhatsApp e na planilha</h3>
+                    <ul>
+                        <li>O "pode comprar" vivia numa <strong>conversa</strong>: achar meses depois era procurar agulha no palheiro.</li>
+                        <li>Quem aprovava dependia de <strong>quem estava por perto</strong>, não do valor.</li>
+                        <li>A nota chegava solta, sem ligação com o que foi autorizado.</li>
+                        <li>Fechar o mês era <strong>reconstruir o gasto de memória</strong>.</li>
+                    </ul>
+                </div>
+                <div class="card col-depois">
+                    <h3>Pedido no módulo de Compras</h3>
+                    <ul>
+                        <li>Cada pedido tem <strong>número, autor e data</strong>, e o histórico guarda cada passo.</li>
+                        <li>O valor define a faixa, e a faixa define <strong>quem aprova</strong>, sempre igual.</li>
+                        <li>O comprovante entra <strong>anexado ao pedido</strong> que o originou.</li>
+                        <li>O relatório sai pronto, por departamento e por período.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="aviso ok">
+                <strong>O que você ganha na prática:</strong> não precisa mais
+                lembrar para quem pediu autorização, nem provar depois que
+                alguém autorizou. Está tudo no histórico do pedido.
+            </div>
+        </section>
+
+        <!-- ── Primeiro pedido ──────────────────────────────────────── -->
+        <section id="primeiro-pedido">
+            <h2>Seu primeiro pedido</h2>
+            <p>Cinco passos, do zero até o pedido aguardando aprovação.</p>
+
+            <ol class="passos-cartao">
+                <li>
+                    <strong>Abra Compras › Pedidos e clique em Novo pedido</strong>
+                    <p>O pedido nasce como <span class="situacao rascunho">Rascunho</span>. Nessa etapa ninguém é avisado e nada acontece.</p>
+                </li>
+                <li>
+                    <strong>Descreva o que você precisa comprar</strong>
+                    <p>Escreva para quem não acompanha o seu dia a dia. "Troca das 4 lâmpadas queimadas da sala 2" é decidido na hora; "material" volta com pergunta.</p>
+                </li>
+                <li>
+                    <strong>Informe o fornecedor e os itens</strong>
+                    <p>Procure o fornecedor pelo nome ou CNPJ. Se ele ainda não existe, veja a seção <a href="#fornecedores">Fornecedores</a>.</p>
+                </li>
+                <li>
+                    <strong>Confira o valor total</strong>
+                    <p>É o valor que define quem vai aprovar. Mudar o total depois de enviar exige reprovar e refazer o caminho.</p>
+                </li>
+                <li>
+                    <strong>Clique em Enviar para aprovação</strong>
+                    <p>O pedido passa para <span class="situacao espera">Aguardando aprovação</span> e os aprovadores da faixa recebem um e-mail.</p>
+                </li>
+            </ol>
+
+            <div class="aviso alerta">
+                <strong>Enquanto está em rascunho, o pedido é só seu.</strong>
+                Monte com calma, salve, volte depois. O relógio só começa a
+                correr quando você envia.
+            </div>
+        </section>
+
+        <!-- ── Fluxo ────────────────────────────────────────────────── -->
+        <section id="fluxo">
+            <h2>Como funciona o fluxo</h2>
+            <p>
+                O pedido percorre duas etapas de análise: primeiro a
+                <strong>aprovação</strong> (autorizar o gasto) e, depois da
+                compra feita, a <strong>conferência</strong> (comprovar o gasto).
+            </p>
+
+            <div class="fluxo">
+                <div class="fluxo-item">
+                    <strong>Você monta</strong>
+                    <span>Rascunho</span>
+                </div>
+                <div class="fluxo-seta">&rarr;</div>
+                <div class="fluxo-item">
+                    <strong>Aprovador decide</strong>
+                    <span>Aguardando aprovação</span>
+                </div>
+                <div class="fluxo-seta">&rarr;</div>
+                <div class="fluxo-item">
+                    <strong>Você compra e anexa</strong>
+                    <span>Aprovado</span>
+                </div>
+                <div class="fluxo-seta">&rarr;</div>
+                <div class="fluxo-item">
+                    <strong>Conferente valida</strong>
+                    <span>Aguardando conferência</span>
+                </div>
+                <div class="fluxo-seta">&rarr;</div>
+                <div class="fluxo-item">
+                    <strong>Encerrado</strong>
+                    <span>Concluído</span>
+                </div>
+            </div>
+
+            <div class="aviso info">
+                <strong>Reprovar não apaga o pedido.</strong> Tanto na aprovação
+                quanto na conferência, o pedido volta para as suas mãos com o
+                motivo escrito. Você corrige e reenvia.
+            </div>
+        </section>
+
+        <!-- ── Situações ────────────────────────────────────────────── -->
+        <section id="situacoes">
+            <h2>As situações do pedido</h2>
+            <p class="lead">
+                A situação diz de quem é a vez. Se o pedido parou, é porque está
+                esperando alguém — e aqui dá para saber quem.
+            </p>
+
+            <table>
+                <thead>
+                    <tr><th>Situação</th><th>De quem é a vez</th><th>O que significa</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="situacao rascunho">Rascunho</span></td>
+                        <td>Sua</td>
+                        <td>Só você vê. Dá para editar e excluir à vontade. Nada acontece enquanto não enviar.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="situacao espera">Aguardando aprovação</span></td>
+                        <td>Do aprovador</td>
+                        <td>A bola está com os aprovadores da faixa. Você não consegue mais editar; se errou algo, peça a reprovação.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="situacao parado">Reprovado</span></td>
+                        <td>Sua</td>
+                        <td>Volta para você com o parecer de quem reprovou. Corrija o que foi apontado e envie de novo.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="situacao aprovado">Aprovado</span></td>
+                        <td>Sua</td>
+                        <td>Pode comprar. A partir daqui o pedido espera os comprovantes da despesa.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="situacao espera">Aguardando conferência</span></td>
+                        <td>Do conferente</td>
+                        <td>Você anexou os comprovantes e enviou. O conferente compara a soma anexada com o valor aprovado.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="situacao parado">Comprovação reprovada</span></td>
+                        <td>Sua</td>
+                        <td>Falta documento, o valor não bate ou o anexo está ilegível. Ajuste os anexos e reenvie para conferência.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="situacao fim">Concluído</span></td>
+                        <td>De ninguém</td>
+                        <td>Comprovação aceita. O pedido entra nos relatórios como gasto fechado e não muda mais.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="situacao rascunho">Cancelado</span></td>
+                        <td>De ninguém</td>
+                        <td>O pedido foi encerrado sem compra. Fica registrado, mas não conta como gasto.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- ── Faixas ───────────────────────────────────────────────── -->
+        <section id="faixas">
+            <h2>Quem aprova o seu pedido</h2>
+            <p>
+                O sistema escolhe o aprovador sozinho, a partir do valor total.
+                Entre as faixas que cobrem aquele valor,
+                <strong>uma responde pelo pedido</strong>: a do seu departamento
+                tem preferência sobre a geral da unidade, e entre elas vale a de
+                maior nível.
+            </p>
+
+            <div class="simulador">
+                <div class="sim-campos">
+                    <label for="simValor">
+                        Valor total do pedido
+                        <input type="text" id="simValor" inputmode="decimal"
+                               value="R$ 1.200,00" autocomplete="off">
+                    </label>
+                    <label for="simDepto">
+                        Departamento do pedido
+                        <select id="simDepto">
+                            <option value="">Sem departamento</option>
+                            <option value="manutencao">Manutenção</option>
+                            <option value="marketing">Marketing</option>
+                        </select>
+                    </label>
+                </div>
+
+                <div class="chips" id="simChips"></div>
+
+                <div id="simResultado"></div>
+
+                <p class="sim-nota" id="simNota"></p>
+            </div>
+
+            <div class="aviso alerta">
+                <strong>As faixas acima são exemplos</strong>, só para mostrar a
+                regra. As faixas reais da sua unidade ficam em
+                <span class="caminho">Administração › Faixas de aprovação</span>
+                e podem ser gerais ou valer apenas para um departamento.
+            </div>
+
+            <h3>Um pedido precisa de quantas aprovações?</h3>
+            <p>
+                Uma. Aprovou, o pedido está aprovado; reprovou, volta para o
+                solicitante com o motivo. Não existe fila de assinaturas em
+                sequência.
+            </p>
+        </section>
+
+        <!-- ── Comprovação ──────────────────────────────────────────── -->
+        <section id="comprovacao">
+            <h2>Comprovação de gastos</h2>
+            <p>
+                Aprovar autoriza a compra. Depois de comprar, você precisa
+                mostrar no que o dinheiro foi gasto.
+            </p>
+
+            <ol class="passos-cartao">
+                <li>
+                    <strong>Anexe os comprovantes ao pedido</strong>
+                    <p>Nota fiscal, cupom, recibo ou comprovante de transferência. Anexe assim que a compra sair: nota deixada para depois é nota perdida.</p>
+                </li>
+                <li>
+                    <strong>Informe o valor de cada comprovante</strong>
+                    <p>O sistema soma tudo e compara com o valor aprovado.</p>
+                </li>
+                <li>
+                    <strong>Justifique a diferença, se houver</strong>
+                    <p>Gastar menos ou mais que o aprovado acontece. Com a justificativa preenchida, o conferente aprova normalmente. Sem ela, a diferença volta.</p>
+                </li>
+                <li>
+                    <strong>Envie para conferência</strong>
+                    <p>O pedido passa para <span class="situacao espera">Aguardando conferência</span> e sai das suas mãos até o conferente decidir.</p>
+                </li>
+            </ol>
+
+            <div class="aviso info">
+                O pedido fica aberto cobrando você até a comprovação ser aceita.
+                Enquanto isso, ele aparece nas listas de pendência da unidade.
+            </div>
+        </section>
+
+        <!-- ── Solicitante ──────────────────────────────────────────── -->
+        <section id="solicitante">
+            <h2>Sou solicitante</h2>
+            <p class="lead">Você abre pedidos, compra e presta contas.</p>
+
+            <table>
+                <thead><tr><th>Quando</th><th>O que fazer</th></tr></thead>
+                <tbody>
+                    <tr><td>Preciso comprar algo</td><td>Abra o pedido, descreva bem, confira o valor e envie para aprovação.</td></tr>
+                    <tr><td>Errei depois de enviar</td><td>Peça ao aprovador para reprovar. O pedido volta editável, com o histórico preservado.</td></tr>
+                    <tr><td>Fui aprovado</td><td>Pode comprar. Guarde todos os comprovantes.</td></tr>
+                    <tr><td>Comprei</td><td>Anexe os comprovantes, informe os valores e envie para conferência.</td></tr>
+                    <tr><td>Minha comprovação foi reprovada</td><td>Leia o motivo, ajuste os anexos ou a justificativa e reenvie.</td></tr>
+                    <tr><td>A compra não vai acontecer</td><td>Cancele o pedido, para ele não ficar pendente na unidade.</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- ── Aprovador ────────────────────────────────────────────── -->
+        <section id="aprovador">
+            <h2>Sou aprovador</h2>
+            <p class="lead">Você decide se o gasto está autorizado.</p>
+
+            <p>
+                Quando um pedido cai na sua faixa, você recebe um e-mail. Na
+                tela, a lista de <strong>aprovações pendentes</strong> mostra só
+                o que depende de você.
+            </p>
+
+            <h3>Antes de decidir, confira</h3>
+            <ul class="passos">
+                <li>A descrição explica <strong>o que</strong> será comprado e <strong>por quê</strong>?</li>
+                <li>O valor está coerente com o que foi descrito?</li>
+                <li>O departamento está correto? É ele que recebe o gasto no relatório.</li>
+            </ul>
+
+            <div class="aviso alerta">
+                <strong>Ao reprovar, escreva o que precisa mudar.</strong>
+                O parecer é o que o solicitante lê para corrigir. "Reprovado"
+                sozinho garante que o pedido volte igual.
+            </div>
+
+            <div class="aviso info">
+                Se o pedido estourar o orçamento do departamento, o sistema
+                registra o alerta no histórico, mas <strong>não bloqueia</strong>.
+                A decisão de aprovar mesmo assim é sua.
+            </div>
+        </section>
+
+        <!-- ── Conferente ───────────────────────────────────────────── -->
+        <section id="conferente">
+            <h2>Sou conferente</h2>
+            <p class="lead">Você valida se o que foi gasto corresponde ao que foi aprovado.</p>
+
+            <p>
+                A tela de conferência mostra o <strong>valor aprovado</strong>, a
+                <strong>soma dos comprovantes</strong> e a
+                <strong>diferença</strong> entre eles, além dos anexos e da
+                justificativa do solicitante.
+            </p>
+
+            <h3>Aprove a comprovação quando</h3>
+            <ul class="passos">
+                <li>Os comprovantes somam o valor informado e estão legíveis.</li>
+                <li>A diferença, se existir, está justificada de forma aceitável.</li>
+            </ul>
+
+            <h3>Reprove a comprovação quando</h3>
+            <ul class="passos">
+                <li>Falta documento ou o anexo está ilegível.</li>
+                <li>A soma não bate e não há justificativa.</li>
+                <li>O comprovante não tem relação com o que foi aprovado.</li>
+            </ul>
+
+            <div class="aviso alerta">
+                Ao reprovar, descreva o que falta. O solicitante só consegue
+                corrigir o que estiver escrito no motivo.
+            </div>
+        </section>
+
+        <!-- ── Fornecedores ─────────────────────────────────────────── -->
+        <section id="fornecedores">
+            <h2>Fornecedores</h2>
+            <p class="lead">
+                O catálogo de fornecedores não pertence a nenhuma unidade: o que
+                uma cadastra, todas enxergam.
+            </p>
+
+            <p>
+                Quando a sua unidade precisa de um serviço que nunca contratou,
+                outra provavelmente já contratou. Em vez de começar do zero,
+                abra a consulta, filtre pela categoria e veja quem já atende a
+                rede.
+            </p>
+
+            <div class="cards">
+                <div class="card">
+                    <h3>Perfil completo</h3>
+                    <p>Contato, endereço, dados fiscais e o site, clicável direto da página.</p>
+                </div>
+                <div class="card">
+                    <h3>Categorias como etiquetas</h3>
+                    <p>Um fornecedor pode estar em várias categorias ao mesmo tempo. Use-as para filtrar.</p>
+                </div>
+                <div class="card">
+                    <h3>Observações detalhadas</h3>
+                    <p>O campo aceita texto formatado e listas, para descrever o que o fornecedor oferece, prazos e condições.</p>
+                </div>
+            </div>
+
+            <h3>Usar um fornecedor do catálogo na sua unidade</h3>
+            <p>
+                Se ele ainda não existe na base da sua unidade, o perfil mostra o
+                botão <strong>Cadastrar na minha unidade</strong>. Ele aproveita
+                os dados que já estão no catálogo — você só escolhe o
+                <strong>grupo</strong> e a <strong>conta contábil</strong>, que
+                mudam de unidade para unidade.
+            </p>
+
+            <div class="aviso info">
+                <strong>Procure antes de cadastrar.</strong> O fornecedor
+                provavelmente já está lá, cadastrado por outra unidade, com
+                contato e condições preenchidos.
+            </div>
+        </section>
+
+        <!-- ── Boas práticas ────────────────────────────────────────── -->
+        <section id="boas-praticas">
+            <h2>Boas práticas</h2>
+            <p>Sete hábitos que evitam retrabalho.</p>
+
+            <div class="praticas">
+                <div class="pratica">
+                    <h3>Descreva o pedido para quem não acompanhou</h3>
+                    <p>Quem aprova costuma estar fora do seu dia a dia. Detalhe o que é, para quê e onde será usado.</p>
+                </div>
+                <div class="pratica">
+                    <h3>Confira o valor antes de enviar</h3>
+                    <p>O valor define a faixa, e a faixa define quem decide. Mudar o total depois exige reprovar e refazer.</p>
+                </div>
+                <div class="pratica">
+                    <h3>Use o rascunho como rascunho</h3>
+                    <p>Enquanto está em rascunho ninguém é notificado. Monte com calma e envie quando estiver pronto.</p>
+                </div>
+                <div class="pratica">
+                    <h3>Ao reprovar, escreva o motivo</h3>
+                    <p>O parecer é o que o solicitante lê para corrigir. Sem ele, o pedido volta igual.</p>
+                </div>
+                <div class="pratica">
+                    <h3>Anexe o comprovante assim que a compra sair</h3>
+                    <p>Nota deixada para depois é nota perdida, e o pedido fica aberto cobrando você.</p>
+                </div>
+                <div class="pratica">
+                    <h3>Quando o valor não bater, justifique</h3>
+                    <p>Gastar diferente do aprovado acontece. A justificativa existe para isso.</p>
+                </div>
+                <div class="pratica">
+                    <h3>Procure o fornecedor antes de cadastrar</h3>
+                    <p>Ele provavelmente já está no catálogo, cadastrado por outra unidade.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── Problemas ────────────────────────────────────────────── -->
+        <section id="problemas">
+            <h2>Resolvendo problemas</h2>
+            <p>Os avisos que mais aparecem e o que fazer com cada um.</p>
+
+            <table>
+                <thead><tr><th>O que aparece</th><th>Por que</th><th>O que fazer</th></tr></thead>
+                <tbody>
+                    <tr>
+                        <td>Nenhuma faixa de aprovação cobre o valor</td>
+                        <td>Nenhuma faixa da unidade cobre aquele total.</td>
+                        <td>Fale com quem administra o módulo para incluir a faixa em <span class="caminho">Administração › Faixas de aprovação</span>.</td>
+                    </tr>
+                    <tr>
+                        <td>A faixa não possui aprovador responsável</td>
+                        <td>A faixa existe, mas está sem aprovador ativo.</td>
+                        <td>Peça para cadastrar o aprovador na faixa. Sem isso o pedido não tem para quem ir.</td>
+                    </tr>
+                    <tr>
+                        <td>O valor do pedido deve ser maior que zero</td>
+                        <td>O pedido está sem itens ou com valor zerado.</td>
+                        <td>Preencha os itens e os valores antes de enviar.</td>
+                    </tr>
+                    <tr>
+                        <td>Apenas o solicitante pode enviar este pedido</td>
+                        <td>O pedido é de outra pessoa.</td>
+                        <td>Quem abriu o pedido precisa enviá-lo. Se a pessoa saiu, fale com a administração.</td>
+                    </tr>
+                    <tr>
+                        <td>Somente pedidos em rascunho ou reprovados podem ser enviados</td>
+                        <td>O pedido já está em aprovação ou já foi decidido.</td>
+                        <td>Veja a situação atual na lista. Se precisa alterar, peça a reprovação.</td>
+                    </tr>
+                    <tr>
+                        <td>Informe o valor nos comprovantes ou justifique</td>
+                        <td>Faltou o valor de algum anexo ou a justificativa da diferença.</td>
+                        <td>Preencha os valores e, se o total não bater com o aprovado, escreva a justificativa.</td>
+                    </tr>
+                    <tr>
+                        <td>Não consigo editar o pedido</td>
+                        <td>Ele saiu do rascunho.</td>
+                        <td>Só rascunho e reprovado são editáveis. Peça a reprovação para voltar a editar.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- ── Dúvidas ──────────────────────────────────────────────── -->
+        <section id="duvidas">
+            <h2>Dúvidas comuns</h2>
+
+            <details>
+                <summary>Enviei o pedido e vi que errei. Dá para voltar atrás?</summary>
+                <p>Depois de enviado ele sai das suas mãos. Peça ao aprovador para reprovar: o pedido volta editável, com o parecer registrado. Nada se perde, e o histórico mostra o que aconteceu.</p>
+            </details>
+            <details>
+                <summary>Por que o meu pedido foi para outra pessoa aprovar?</summary>
+                <p>Porque o valor caiu em outra faixa. Cada faixa cobre um intervalo de valores e tem seus aprovadores. Se o seu departamento tem faixa própria, ela tem preferência sobre a faixa geral da unidade.</p>
+            </details>
+            <details>
+                <summary>Gastei menos do que o aprovado. Tem problema?</summary>
+                <p>Não, desde que você informe. A conferência compara a soma dos comprovantes com o valor aprovado e mostra a diferença. Com a justificativa preenchida, o conferente aprova normalmente.</p>
+            </details>
+            <details>
+                <summary>Sou aprovador. Como sei que tem pedido me esperando?</summary>
+                <p>O sistema dispara um e-mail quando um pedido chega à sua faixa, e outro para o solicitante quando o pedido é aprovado ou reprovado. Na tela, a lista de aprovações pendentes mostra só o que depende de você.</p>
+            </details>
+            <details>
+                <summary>Preciso cadastrar o fornecedor duas vezes?</summary>
+                <p>Não. O catálogo de Compras é da rede inteira. O cadastro na base da sua unidade, que o Financeiro usa, é feito pelo botão no perfil do fornecedor, aproveitando os dados que já estão lá.</p>
+            </details>
+            <details>
+                <summary>O que acontece se eu nunca enviar a comprovação?</summary>
+                <p>O pedido fica aberto, aparecendo como pendência da unidade, e entra nos relatórios como gasto ainda não comprovado. Ele não se fecha sozinho.</p>
+            </details>
+            <details>
+                <summary>Posso excluir um pedido?</summary>
+                <p>Só enquanto ele está em rascunho. Depois de enviado, o caminho é cancelar, e o pedido continua registrado no histórico.</p>
+            </details>
+            <details>
+                <summary>Quem vê os meus pedidos?</summary>
+                <p>Os pedidos são da sua unidade. Você vê os seus; os aprovadores e conferentes veem os que dependem deles; e os relatórios mostram os totais da unidade por departamento e período.</p>
+            </details>
+        </section>
+
+        <div id="semResultado" class="sem-resultado" style="display:none;">
+            Nenhum trecho do guia corresponde à sua busca.
+        </div>
+
+        <p class="rodape">
+            Módulo de Compras — guia de uso para as unidades.
+            Dúvidas que este guia não responder, fale com a equipe de TI.
+        </p>
+
+    </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
